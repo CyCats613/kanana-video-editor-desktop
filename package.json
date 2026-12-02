@@ -1,20 +1,21 @@
 {
   "name": "kanana-video-editor-desktop",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "動画編集・切り抜き（Windowsデスクトップ版・ネイティブffmpeg同梱・完全オフライン）",
   "main": "main.js",
   "author": "Kanana Studio",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis"
+    "dist": "electron-builder --win nsis",
+    "dist:from-mac": "npm_config_platform=win32 npm_config_arch=x64 npm rebuild ffmpeg-static && electron-builder --win nsis && npm rebuild ffmpeg-static"
   },
   "dependencies": {
-    "ffmpeg-static": "^5.2.0"
+    "ffmpeg-static": "^5.3.0"
   },
   "devDependencies": {
-    "electron": "^33.2.0",
-    "electron-builder": "^25.1.8"
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.kananagames.videoeditor.desktop",
@@ -30,7 +31,10 @@
       "preload.js",
       "renderer/**/*",
       "build/icon.ico",
-      "node_modules/ffmpeg-static/**/*"
+      "node_modules/ffmpeg-static/**/*",
+      "!node_modules/ffmpeg-static/ffmpeg",
+      "!node_modules/ffmpeg-static/ffmpeg.README",
+      "!node_modules/ffmpeg-static/ffmpeg.LICENSE"
     ],
     "asarUnpack": [
       "node_modules/ffmpeg-static/**/*"
@@ -60,6 +64,19 @@
         "ja_JP",
         "en_US"
       ]
+    },
+    "toolsets": {
+      "nsis": "1.2.1",
+      "winCodeSign": "1.1.0"
+    }
+  },
+  "overrides": {
+    "tar": "^8.0.5",
+    "app-builder-lib": {
+      "minimatch": "^11.0.10"
+    },
+    "@electron/universal": {
+      "minimatch": "^11.0.10"
     }
   },
   "repository": {
