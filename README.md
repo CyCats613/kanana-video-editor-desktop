@@ -1,5 +1,8 @@
 # Kanana 動画編集（Windowsデスクトップ版）
 
+> **2026年12月に配布を終了しました。** このリポジトリはアーカイブ（読み取り専用）です。お使いのアプリはそのまま動きますが、今後の更新はありません。
+> Distribution ended in December 2026. This repository is archived and read-only.
+
 動画の切り抜き・リサイズ・圧縮・音声抽出・サムネイル・GIF変換を、**完全オフライン**で行うデスクトップアプリです。
 Electron製。**ネイティブ ffmpeg を同梱**しているため、ネットワークには一切接続しません。
 
